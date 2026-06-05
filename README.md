@@ -24,6 +24,6 @@ If you find our work or dataset helpful for your research, please consider citin
 @article{instructav2av2026,
   title={InstructAV2AV: Instruction-Guided Audio-Video Joint Editing},
   author={Zheng, Haojie and others},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2605.18467},
   year={2026}
 }
