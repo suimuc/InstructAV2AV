@@ -18,6 +18,19 @@ Haojie Zheng<sup>1, 2</sup>, Yixin Yang<sup>2 </sup>, Siqi Yang<sup>2</sup>, Shu
 
 ## 🎥 Video Demo
 
+<table align='center' border="0" style="width: 100%; text-align: center; margin-top: 80px;">
+  <tr>
+    <td>
+      <video align='center' src="https://github.com/user-attachments/assets/7af9f744-7b57-407a-8d98-1198f466c9c7" autoplay loop></video>
+    </td>
+  </tr>
+    <tr align="center">
+    <td>
+      <em>For the best experience, please enable audio.</em>
+    </td>
+  </tr>
+</table>
+
 ## 📅 Todo List
 
 We are working hard to deliver the components as soon as possible. Here is our roadmap for the upcoming release:
