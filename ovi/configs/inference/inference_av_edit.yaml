@@ -1,0 +1,31 @@
+# Unified inference configuration: source AV + instruction -> edited AV.
+ckpt_dir: ./ckpts
+finetune_path: ./ckpts/InstructAV2AV/general.safetensors
+output_dir: ./outputs/av_edits
+
+model_name: 720x720_5s
+mode: t2v
+av2av_edit: true
+has_video: true
+has_audio: true
+concat_edit_source_latents: true
+use_siga: true
+sp_size: 1
+fp8: false
+cpu_offload: true
+
+num_frames: 121
+audio_sample_rate: 16000
+video_frame_height_width: [704, 1280]
+sample_steps: 50
+solver_name: unipc
+shift: 5.0
+seed: 103
+video_guidance_scale: 4.0
+audio_guidance_scale: 3.0
+slg_layer: 11
+video_negative_prompt: "jitter, bad hands, blur, distortion"
+audio_negative_prompt: "robotic, muffled, echo, distorted"
+
+# Used only for --manifest batch inference.
+instruction_column: instruction

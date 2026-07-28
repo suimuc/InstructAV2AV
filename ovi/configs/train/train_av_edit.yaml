@@ -1,0 +1,62 @@
+# Unified InstructAV2AV training configuration.
+# Replace the two paths below before launching training.
+project_name: instructav2av
+ckpt_dir: /home/shuchenweng/zhj/eccv26/NeurIPS26-av2av-main/ckpts
+finetune_path: /home/shuchenweng/zhj/eccv26/NeurIPS26-av2av-main/model_weight/av2av_addition_siga_short/step-2500.safetensors
+output_dir: ./tmp/train_av_edit
+
+# These model switches are shared by every editing task. Task identity lives in
+# the checkpoint and instruction, not in a separate Python script.
+model_name: 720x720_5s
+mode: t2v
+av2av_edit: true
+# Loss selection is automatic:
+#   has_video: true,  has_audio: true  -> training_loss_av2av
+#   has_video: true,  has_audio: false -> training_loss_video
+#   has_video: false, has_audio: true  -> training_loss_audio
+has_video: true
+has_audio: true
+concat_edit_source_latents: true
+use_siga: true
+cpu_offload: false
+fp8: false
+seed: 103
+
+dataset:
+  metadata_path: /home/shuchenweng/zhj/eccv26/open_source/insrtuctav2av/test.csv
+  base_path: null                 # Relative media paths default to the manifest directory.
+  source_video_column: source_video
+  source_audio_column: source_audio
+  target_video_column: target_video
+  target_audio_column: target_audio
+  instruction_column: instruction
+  height: 704
+  width: 1280
+  max_pixels: 2073600
+  max_num_frames: 121
+  fix_num_frames: null
+  audio_sample_rate: 16000
+  # Audio-only mode uses the complete paired waveforms by default and pads the
+  # shorter one. Set one of these when a fixed/capped duration is preferred.
+  max_audio_seconds: null
+  fix_audio_seconds: null
+  repeat: 1
+  max_retries: 20
+
+training:
+  batch_size: 1
+  num_workers: 4
+  num_epochs: 200
+  max_train_steps: null
+  gradient_accumulation_steps: 1
+  mixed_precision: bf16
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+  save_steps: 5
+  inverse_pair: false
+  trainable_name_contains: []     # Empty means train the full fusion model.
+  frozen_name_contains: []
+  report_to: null                 # Set to wandb to enable experiment tracking.
+  run_name: av-edit-sft

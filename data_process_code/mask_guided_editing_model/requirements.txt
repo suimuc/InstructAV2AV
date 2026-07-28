@@ -1,0 +1,38 @@
+# Install a CUDA-compatible PyTorch build first: https://pytorch.org/get-started/locally/
+torch>=2.5.1
+torchvision>=0.20.1
+torchaudio>=2.5.1
+torchcodec
+torchdiffeq
+
+# SAM-Audio runtime dependencies.
+dacvae @ git+https://github.com/facebookresearch/dacvae.git
+imagebind @ git+https://github.com/facebookresearch/ImageBind.git
+laion-clap @ git+https://github.com/lematt1991/CLAP.git
+perception-models @ git+https://github.com/facebookresearch/perception_models.git@unpin-deps
+audiobox-aesthetics
+huggingface-hub
+
+# Wan / DiffSynth and media processing.
+accelerate
+einops
+ftfy
+imageio[ffmpeg]
+librosa
+modelscope
+moviepy<2
+numpy
+opencv-python
+pandas
+pillow
+protobuf
+pycocotools
+pydub
+regex
+safetensors
+sentencepiece
+transformers>=4.54.0
+
+# Hosted multimodal and audio generation APIs.
+elevenlabs
+openai
