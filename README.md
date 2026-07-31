@@ -1,5 +1,9 @@
 
 
+
+
+
+
 <div align="center">
 <h1>InstructAV2AV: Instruction-Guided Audio-Video Joint Editing</h1>
 
@@ -21,7 +25,7 @@ Haojie Zheng<sup>1, 2</sup>, Yixin Yang<sup>2 </sup>, Siqi Yang<sup>2</sup>, Shu
 <table align='center' border="0" style="width: 100%; text-align: center; margin-top: 80px;">
   <tr>
     <td>
-      <video align='center' src="https://github.com/user-attachments/assets/7af9f744-7b57-407a-8d98-1198f466c9c7" autoplay loop></video>
+      <video align='center' src="https://github.com/user-attachments/assets/35cdb693-fa2c-40e7-a641-4b87753a5f0b" autoplay loop></video>
     </td>
   </tr>
     <tr align="center">
